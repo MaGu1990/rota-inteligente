@@ -14,6 +14,8 @@ Coleta em 2 de dezembro de 2026. As telas foram capturadas em `http://localhost:
 | [08-terminal-testes.png](08-terminal-testes.png) | Janela real do console após unittest: 16 testes aprovados. | 1920×1048 |
 | [09-arcos-pesos-fullhd.png](09-arcos-pesos-fullhd.png) | Tabela técnica dos arcos permitidos e pesos. | 1920×1080 |
 | [10-caminhos-tecnicos-fullhd.png](10-caminhos-tecnicos-fullhd.png) | Caminhos expandidos com atendimento, trânsito e pesos por trecho. | 1920×1080 |
+| [11-github-publico-fullhd.png](11-github-publico-fullhd.png) | Repositório público aberto sem login no navegador. | 1920×1080 |
+| [12-readme-diagrama-remoto-fullhd.png](12-readme-diagrama-remoto-fullhd.png) | Diagrama Mermaid efetivamente renderizado pelo GitHub. | 1920×1080 |
 
 ## Gráficos exportados pelo Python
 
@@ -25,4 +27,4 @@ Na pasta [graficos/](graficos/) estão os diagramas de grafo, percursos e compar
 
 A evidência de terminal foi capturada da janela real do Windows Console usando a API nativa `PrintWindow`, após a execução de `python -m unittest discover -s tests -v -b`. O Windows ajustou a janela para 1920×1048. Para reproduzir manualmente, execute o comando em um terminal dedicado e capture somente essa janela. Nenhuma imagem do restante da área de trabalho foi incluída.
 
-As capturas não mostram a barra externa do navegador, mas a porta 3000 é identificada no dashboard, e os registros HTTP e as respostas reais estão em `outputs/`. Veja [validação final](../VALIDACAO_FINAL.md) e [pitch](../DEMONSTRACAO_PITCH.md).
+As capturas não mostram a barra externa do navegador, mas a porta 3000 é identificada no dashboard, e os registros HTTP e as respostas reais estão em `outputs/`. As imagens 11 e 12 registram a validação pública no GitHub após o primeiro push; preservam a proveniência dessa verificação. Veja [validação final](../VALIDACAO_FINAL.md), [registro remoto aprovado](../outputs/validacao-remota.json) e [pitch](../DEMONSTRACAO_PITCH.md).

@@ -1,10 +1,10 @@
-﻿# Rota Inteligente — Otimização de Entregas com Algoritmos de IA
+# Rota Inteligente — Otimização de Entregas com Algoritmos de IA
 
 Projeto acadêmico da disciplina **Artificial Intelligence Fundamentals**, do curso de Engenharia da Computação da **UniFECAF**. Estudo reproduzível de entregas da empresa fictícia Sabor Express em uma cidade sintética. Não utiliza dados pessoais, endereços reais nem tráfego ao vivo.
 
 ![Dashboard em funcionamento com dados calculados](evidencias/01-dashboard-fullhd.png)
 
-Materiais definitivos: [validação final](VALIDACAO_FINAL.md), [roteiro de pitch em até 3:10](DEMONSTRACAO_PITCH.md) e [evidências Full HD, terminal e gráficos](evidencias/README.md). A versão local está consolidada; publicação e CI remoto aguardam aprovação.
+Materiais definitivos: [validação final](VALIDACAO_FINAL.md), [roteiro de pitch em até 3:10](DEMONSTRACAO_PITCH.md) e [evidências Full HD, terminal e gráficos](evidencias/README.md). Repositório público: [MaGu1990/rota-inteligente](https://github.com/MaGu1990/rota-inteligente). [Python 3.11, Python 3.13 e navegador aprovados no Actions](https://github.com/MaGu1990/rota-inteligente/actions/runs/46944811201). A entrega definitiva é identificada pela tag `v1.0.0`.
 
 Dashboard local: **http://localhost:3000/**. Inclui indicadores, grafo dirigido interativo, seleção de estratégias, bloqueio e restauração, comparação de distância/tempo/custo e planos por entregador. Consulte a [arquitetura da integração](docs/arquitetura.md) e as [capturas reais](docs/screenshots/README.md).
 
@@ -40,7 +40,7 @@ A figura de rotas sobrepõe percursos; a ordem das paradas está no campo `seque
 
 ## 3. Fundamentação dos algoritmos
 
-- **A***: usa uma fila de prioridade com f(n)=g(n)+h(n). g acumula quilômetros e h estima a distância euclidiana ao destino. Como cada arco custa pelo menos a distância entre seus extremos, a desigualdade triangular garante uma heurística consistente e admissível neste conjunto. A* encontra o menor caminho entre duas paradas, com implementação própria usando `heapq`.
+- **A\***: usa uma fila de prioridade com f(n)=g(n)+h(n). g acumula quilômetros e h estima a distância euclidiana ao destino. Como cada arco custa pelo menos a distância entre seus extremos, a desigualdade triangular garante uma heurística consistente e admissível neste conjunto. A* encontra o menor caminho entre duas paradas, com implementação própria usando `heapq`.
 - **BFS**: usa fila FIFO e visita por níveis; minimiza quantidade de arcos, sem garantir a menor distância ponderada. Em N01→N10, BFS retorna 2,8 km, enquanto A* retorna 2,0 km; ambos usam dois arcos. BFS participa da comparação didática e dos testes, não dos planos finais de entrega.
 - **Dijkstra**: usa o mesmo mecanismo de prioridade com h=0. Serve de referência sem heurística nos testes para todos os pares de nós. Como compartilha código com A*, essa comparação não equivale a duas implementações independentes.
 - **K-Means**: aprendizado não supervisionado que minimiza a soma dos quadrados das distâncias aos centroides. Agrupa as coordenadas dos pedidos em k=2 zonas, com `random_state=42` e `n_init=10`. As coordenadas têm a mesma unidade; k representa os dois entregadores, não uma seleção estatística do número de grupos.
@@ -80,8 +80,8 @@ flowchart LR
 Os três planos usam os mesmos pedidos, dois entregadores e retorno à base:
 
 1. **Manual simulado**: distribuição alternada pela ordem dos CSVs, preservando a ordem em cada rota; A* calcula os trechos, tornando a referência conservadora.
-2. **A* + vizinho mais próximo**: mantém a distribuição alternada, reordenando as paradas.
-3. **K-Means + A* + vizinho mais próximo**: agrupa espacialmente os pedidos e reordena cada grupo.
+2. **A\* + vizinho mais próximo**: mantém a distribuição alternada, reordenando as paradas.
+3. **K-Means + A\* + vizinho mais próximo**: agrupa espacialmente os pedidos e reordena cada grupo.
 
 Parâmetros hipotéticos: velocidade média de 20 km/h, atendimento de 2 min/pedido e custo variável de R$ 0,45/km. Para cada rota: tempo = km/20×60 + 2×pedidos. O tempo total soma o trabalho dos entregadores; a maior duração representa a operação com partidas simultâneas. O custo considera somente a distância.
 
@@ -175,7 +175,7 @@ O Playwright é dependência exclusiva de desenvolvimento. Esse teste regenera a
 
 Veja [registro dos testes](outputs/testes.txt), [execuções completas](outputs/execucoes.txt) e [relatório de validação](docs/validacao.md). Não foi medida porcentagem de cobertura de linhas.
 
-O [GitHub Actions](.github/workflows/tests.yml) está configurado para Python 3.11 e 3.13 em Linux, executando instalação, `pip check`, testes e ambos os cenários. Um segundo job instala Chromium, inicia o servidor, executa o teste de navegador e disponibiliza as capturas como artefato. Localmente, o padrão é Chrome; para usar o Chromium instalado pelo Playwright, defina `ROTA_BROWSER_CHANNEL=chromium`. A execução remota ainda depende da publicação; o resultado local não é apresentado como resultado de CI.
+O [GitHub Actions](.github/workflows/tests.yml) executa Python 3.11 e 3.13 em Linux, com instalação, `pip check`, testes e ambos os cenários. Um segundo job instala Chromium, inicia o servidor, executa o teste de navegador e disponibiliza as capturas como artefato. Localmente, o padrão é Chrome; para usar o Chromium instalado pelo Playwright, defina `ROTA_BROWSER_CHANNEL=chromium`. Os três jobs foram aprovados; consulte o [registro remoto](outputs/validacao-remota.json). O job de navegador fixa Ubuntu 24.04 por compatibilidade com Playwright 1.58.2.
 
 ## 8. Estrutura
 

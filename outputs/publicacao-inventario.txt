@@ -24,6 +24,8 @@ evidencias/07-mobile.png
 evidencias/08-terminal-testes.png
 evidencias/09-arcos-pesos-fullhd.png
 evidencias/10-caminhos-tecnicos-fullhd.png
+evidencias/11-github-publico-fullhd.png
+evidencias/12-readme-diagrama-remoto-fullhd.png
 evidencias/README.md
 evidencias/graficos/comparacao-bloqueio.png
 evidencias/graficos/comparacao-original.png
@@ -49,6 +51,7 @@ outputs/pacote-validacao.txt
 outputs/publicacao-inventario.txt
 outputs/results.json
 outputs/testes.txt
+outputs/validacao-remota.json
 package-lock.json
 package.json
 requirements-lock.txt

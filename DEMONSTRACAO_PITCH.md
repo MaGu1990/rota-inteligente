@@ -76,4 +76,6 @@ No Linux/macOS, substitua o executável por `.venv/bin/python`. Para o QA opcion
 
 Redução de distância: **60,77%**. Economia variável: **R$ 19,80 por rodada**. O bloqueio mantém os totais deste conjunto. Todos os pedidos são atendidos uma vez no plano de paradas; passar por um nó não implica atender um pedido.
 
-O link público e o selo de sucesso do GitHub Actions só devem entrar na apresentação depois de a publicação ser autorizada e verificada. Enquanto isso, a fonte definitiva da validação local é [VALIDACAO_FINAL.md](VALIDACAO_FINAL.md).
+A publicação foi autorizada e verificada. Utilize nos slides o repositório público **[MaGu1990/rota-inteligente](https://github.com/MaGu1990/rota-inteligente)** e a [execução aprovada do GitHub Actions](https://github.com/MaGu1990/rota-inteligente/actions/runs/46944811201), com Python 3.11, Python 3.13 e Chromium. A entrega é identificada pela tag `v1.0.0`; a fonte definitiva dos resultados locais e remotos é [VALIDACAO_FINAL.md](VALIDACAO_FINAL.md).
+
+Na fala sobre qualidade, acrescente: “Além dos 16 testes locais, a mesma suíte passou em Python 3.11 e 3.13 no GitHub, e a navegação foi validada com Chromium.” O CI foi ajustado para Ubuntu 24.04 por compatibilidade com Playwright 1.58.2, sem mudança dos algoritmos ou dos indicadores.

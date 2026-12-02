@@ -1,12 +1,16 @@
 # Validação final — Rota Inteligente · Sabor Express
 
-**Data:** 2 de dezembro de 2026. **Instituição:** UniFECAF, Engenharia da Computação, Artificial Intelligence Fundamentals. **Escopo:** consolidação local para revisão antes da publicação pública. Todos os bairros, ruas, praças, estabelecimentos, pedidos e parâmetros econômicos pertencem a um cenário sintético.
+**Data:** 2 de dezembro de 2026. **Instituição:** UniFECAF, Engenharia da Computação, Artificial Intelligence Fundamentals. **Escopo:** entrega publicada e validada localmente e no GitHub Actions. Todos os bairros, ruas, praças, estabelecimentos, pedidos e parâmetros econômicos pertencem a um cenário sintético.
 
 ## 1. Parecer e estado da entrega
 
 A aplicação foi validada em `http://localhost:3000/`, com os modos operacional e técnico, nomes amigáveis com IDs, os dois cenários e as três estratégias. Os 16 testes Python passaram. O QA do navegador passou em cinco larguras de tela, sem erro JavaScript ou transbordamento horizontal da página. Não houve divergência dos indicadores esperados, nem alteração do modelo para forçar resultados.
 
-O Git está na branch `main`, sem commit ou push antecipado. A API do GitHub confirmou a conta autenticada `MaGu1990`; a consulta não encontrou um repositório `MaGu1990/rota-inteligente`. Não foi criado um repositório duplicado. **A publicação, o link público definitivo e a confirmação remota do GitHub Actions aguardam aprovação do usuário.** Os resultados locais não são apresentados como resultados de CI remoto.
+Após autorização explícita do usuário, o repositório foi criado e publicado na branch `main`: **[MaGu1990/rota-inteligente](https://github.com/MaGu1990/rota-inteligente)**. A API confirmou visibilidade `PUBLIC` e branch padrão `main`; a página foi aberta sem autenticação no navegador. A consulta prévia evitou duplicação de repositório.
+
+**Validação remota aprovada:** [execução 46944811201](https://github.com/MaGu1990/rota-inteligente/actions/runs/46944811201), com sucesso em Python 3.11, Python 3.13 e navegador Chromium. Commit validado: [`cbf1bd1b2dac7a4a61671091f3421d80302a95c6`](https://github.com/MaGu1990/rota-inteligente/commit/cbf1bd1b2dac7a4a61671091f3421d80302a95c6).
+
+**Identificador definitivo da consolidação:** tag [`v1.0.0`](https://github.com/MaGu1990/rota-inteligente/tree/v1.0.0), que identifica o commit contendo este relatório atualizado e as evidências públicas. O SHA completo é resolvido com `git rev-parse 'v1.0.0^{commit}'`; um arquivo versionado não pode conter o hash do próprio commit sem alterar esse hash. O commit de consolidação acrescenta somente documentação e evidências; motor, dados e interface permanecem iguais aos do commit validado acima.
 
 ## 2. Revisão da implementação
 
@@ -29,7 +33,9 @@ Os nomes estão na coluna `name` do CSV e chegam por `graph.nodes`. A base, 12 d
 
 Ambiente local: Windows, Python **3.13.3**, NumPy **2.3.5**, Matplotlib **3.10.8** e scikit-learn **1.8.0**. As dependências diretas foram preservadas; `pip check` terminou com código 0. `requirements-lock.txt` registra as versões transitivas do ambiente Python 3.13. O lock não contém hashes e não garante identidade binária entre plataformas.
 
-O servidor HTTP utiliza a biblioteca padrão do Python e atende somente `127.0.0.1`. O frontend não depende de CDN ou serviço externo. Node.js/Playwright são necessários apenas para QA opcional. Os testes visuais locais usaram Google Chrome headless com Playwright 1.58.2. A matriz de CI Python 3.11/3.13 e o job Chromium estão configurados, mas sua execução remota permanece pendente.
+O servidor HTTP utiliza a biblioteca padrão do Python e atende somente `127.0.0.1`. O frontend não depende de CDN ou serviço externo. Node.js/Playwright são necessários apenas para QA opcional. Os testes visuais locais usaram Google Chrome headless com Playwright 1.58.2. A matriz de CI Python 3.11/3.13 e o job Chromium foram executados e aprovados remotamente.
+
+O primeiro job de navegador falhou antes de executar a aplicação: o runner `ubuntu-latest` passou a usar Ubuntu 26.04, não suportado pelo Playwright 1.58.2. Foi corrigido somente `browser.runs-on` para `ubuntu-24.04`, preservando a versão do Playwright, os testes, os algoritmos e a interface. A [execução inicial](https://github.com/MaGu1990/rota-inteligente/actions/runs/46944251020) documenta a causa; a execução aprovada acima confirma a correção. Uma repetição redundante anterior à correção foi cancelada.
 
 ## 4. Execuções e cobertura funcional
 
@@ -38,6 +44,7 @@ A sequência final executou `pip check`, cenário original, unittest, cenário c
 - [Testes Python](outputs/testes.txt).
 - [Sequência de execução](outputs/execucoes.txt).
 - [QA de navegador](outputs/interface-testes.txt).
+- [Registro dos jobs remotos aprovados](outputs/validacao-remota.json).
 - [Resposta real da API original](outputs/api-original.json).
 - [Resposta real da API com bloqueio](outputs/api-bloqueio.json).
 
@@ -48,6 +55,8 @@ A sequência final executou `pip check`, cenário original, unittest, cenário c
 | Testes de nomes/integridade | 3 | 25 nomes do CSV, renomeação sem efeito matemático e hashes do modelo/resultados anteriores. |
 | Total Python | **16 aprovados** | Código de saída 0. Não foi medida porcentagem de cobertura de linhas. |
 | QA de navegador | **Aprovado** | Modos, estratégias, nomes, grafo, rotas, restrições, exportação e responsividade. |
+
+Remotamente, os jobs `tests (3.11)` e `tests (3.13)` executaram os mesmos 16 testes, `pip check` e a sequência original/bloqueio/original com sucesso. O job `browser` executou `npm run test:ui` com Chromium e publicou as capturas como artefato do Actions. Não houve divergência nos resultados computacionais.
 
 A* e Dijkstra apresentaram o mesmo custo em **1.250 pares**: 25×25 em cada cenário. Compartilham o mecanismo de fila de prioridade, portanto isso não equivale a duas implementações totalmente independentes. A heurística euclidiana é consistente no conjunto porque o peso de cada arco é pelo menos a distância entre seus extremos. BFS encontra 2,8 km no contraexemplo N01→N10, contra 2 km de A*; minimiza arcos, não distância ponderada.
 
@@ -89,7 +98,9 @@ O QA verificou as larguras **390, 768, 1024, 1366 e 1920 px**. Não houve transb
 
 O [README](README.md) reúne problema, objetivos, fundamentação, arquitetura, diagramas, execução, resultados, testes, limitações e referências. [Arquitetura](docs/arquitetura.md) descreve as camadas e o contrato HTTP. [Modelo](docs/modelo.md) documenta CSVs e demonstração. O [pitch](DEMONSTRACAO_PITCH.md) organiza a apresentação em até 3:10.
 
-Foram abertos e responderam com documentação oficial os links de [heapq](https://docs.python.org/3/library/heapq.html), [deque](https://docs.python.org/3/library/collections.html#collections.deque), [A*](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.shortest_paths.astar.astar_path.html), [KMeans](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html) e [VRP](https://developers.google.com/optimization/routing). Caminhos locais do Markdown e imagens são verificados antes do empacotamento. A renderização remota do README só poderá ser confirmada depois do push.
+Foram abertos e responderam com documentação oficial os links de [heapq](https://docs.python.org/3/library/heapq.html), [deque](https://docs.python.org/3/library/collections.html#collections.deque), [A*](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.shortest_paths.astar.astar_path.html), [KMeans](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html) e [VRP](https://developers.google.com/optimization/routing). Caminhos locais do Markdown e imagens são verificados antes do empacotamento.
+
+O README público retornou HTTP 200 no navegador sem login. As quatro imagens carregaram com dimensões naturais válidas; as três tabelas foram renderizadas e o iframe Mermaid apresentou o diagrama com seis nós. Código, dados, testes, documentação e evidências foram confirmados na árvore pública. Foram preservadas as capturas reais locais e acrescentadas as evidências [GitHub público](evidencias/11-github-publico-fullhd.png) e [diagrama remoto](evidencias/12-readme-diagrama-remoto-fullhd.png).
 
 ## 9. Pacote e conteúdo público
 
@@ -105,5 +116,5 @@ O inventário final está em [outputs/publicacao-inventario.txt](outputs/publica
 - Não há capacidade, janelas de entrega, trânsito real, demandas dinâmicas ou custos fixos. O plano manual é uma referência simulada, não uma amostra de desempenho humano.
 - A repetição de buscas e o armazenamento de caminhos completos são adequados ao exemplo pequeno, mas requerem otimização para escala. O carregador pressupõe o esquema dos CSVs.
 - Futuras melhorias: cache de distâncias, predecessores, validação formal de entrada, implementação independente de referência, 2-opt, VRP com restrições e mapas reais anonimizados.
-- Aprovação do usuário é necessária para criar o repositório público, fazer commit/push e verificar os jobs remotos. O link definitivo não existe nesta entrega pré-publicação.
+- Publicação autorizada e concluída. A página de [GitHub Actions](https://github.com/MaGu1990/rota-inteligente/actions) permite consultar a execução aprovada e as execuções posteriores da consolidação documental.
 - Slides, relatório acadêmico externo e vídeo não foram fornecidos. Devem incorporar a arquitetura completa, 16 testes, nomes fictícios e os modos de visualização. Os indicadores numéricos permanecem inalterados.
