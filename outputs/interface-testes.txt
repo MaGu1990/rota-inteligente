@@ -1,0 +1,8 @@
+QA de navegador: APROVADO
+Navegador real headless via Playwright
+Estratégias, nomes dos 25 locais vindos da API, central, entregas e nós de circulação validados.
+Modos operacional/técnico, 79 arcos com pesos, 12 atendimentos distintos do trânsito e restrições com nomes verificados.
+Filtro, reprodução, bloqueio, restauração e exportação validados.
+Viewports: 390, 768, 1024, 1366 e 1920 px, sem transbordamento horizontal da página.
+Três execuções HTTP reais; nenhum erro JavaScript.
+Quatro capturas de página completa em docs/screenshots/ e evidências Full HD em evidencias/.

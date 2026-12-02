@@ -1,0 +1,26 @@
+id,x,y,name
+N00,0,0,Praça das Acácias
+N01,0,1,Vila Aurora
+N02,0,2,Rua dos Ipês
+N03,0,3,Jardim Horizonte
+N04,0,4,Parque das Flores
+N10,1,0,Mercado do Vale
+N11,1,1,Bairro Primavera
+N12,1,2,Avenida Central
+N13,1,3,Praça do Sol
+N14,1,4,Alameda dos Lagos
+N20,2,0,Rua do Cedro
+N21,2,1,Vila dos Pássaros
+N22,2,2,Central Sabor Express
+N23,2,3,Praça da Estação
+N24,2,4,Bairro Bela Vista
+N30,3,0,Alameda do Bosque
+N31,3,1,Rua das Oliveiras
+N32,3,2,Largo da Fonte
+N33,3,3,Vila Esperança
+N34,3,4,Jardim das Palmeiras
+N40,4,0,Parque do Mirante
+N41,4,1,Bairro Nova Aliança
+N42,4,2,Rua das Hortênsias
+N43,4,3,Praça dos Girassóis
+N44,4,4,Jardim das Colinas

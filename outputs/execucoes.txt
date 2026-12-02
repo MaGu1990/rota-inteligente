@@ -1,0 +1,111 @@
+$ python -m pip check
+No broken requirements found.
+Exit code: 0
+
+$ python src/main.py
+{
+  "manual": {
+    "km": 72.4,
+    "total_min": 241.2,
+    "max_min": 121.2,
+    "cost": 32.58
+  },
+  "astar": {
+    "km": 40.0,
+    "total_min": 144.0,
+    "max_min": 73.2,
+    "cost": 18.0
+  },
+  "kmeans_astar": {
+    "km": 28.4,
+    "total_min": 109.2,
+    "max_min": 56.4,
+    "cost": 12.78
+  }
+}
+Exit code: 0
+
+$ python -m unittest discover -s tests -v
+test_concurrent_run_returns_conflict (test_api.ApiTests.test_concurrent_run_returns_conflict) ... 127.0.0.1 - - [02/Dec/2026 15:31:44] "POST /api/run HTTP/1.1" 409 -
+ok
+test_engine_failure_is_reported_and_lock_released (test_api.ApiTests.test_engine_failure_is_reported_and_lock_released) ... 127.0.0.1 - - [02/Dec/2026 15:31:44] "POST /api/run HTTP/1.1" 500 -
+ok
+test_invalid_requests_and_file_isolation (test_api.ApiTests.test_invalid_requests_and_file_isolation) ... 127.0.0.1 - - [02/Dec/2026 15:31:44] "GET /api/results?scenario=invalid HTTP/1.1" 400 -
+127.0.0.1 - - [02/Dec/2026 15:31:44] "GET /src/main.py HTTP/1.1" 404 -
+127.0.0.1 - - [02/Dec/2026 15:31:44] "GET /.git/config HTTP/1.1" 404 -
+127.0.0.1 - - [02/Dec/2026 15:31:44] "GET /outputs/../requirements.txt HTTP/1.1" 404 -
+127.0.0.1 - - [02/Dec/2026 15:31:44] "GET /outputs/%2e%2e/requirements.txt HTTP/1.1" 404 -
+127.0.0.1 - - [02/Dec/2026 15:31:44] "GET /unknown HTTP/1.1" 404 -
+127.0.0.1 - - [02/Dec/2026 15:31:44] "POST /api/run HTTP/1.1" 403 -
+ok
+test_live_scenarios_match_engine_and_directed_graph (test_api.ApiTests.test_live_scenarios_match_engine_and_directed_graph) ... 127.0.0.1 - - [02/Dec/2026 15:31:44] "POST /api/run?scenario=original HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 15:31:44] "POST /api/run?scenario=bloqueio HTTP/1.1" 200 -
+ok
+test_static_assets_and_health (test_api.ApiTests.test_static_assets_and_health) ... 127.0.0.1 - - [02/Dec/2026 15:31:44] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 15:31:44] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 15:31:44] "GET /styles.css HTTP/1.1" 200 -
+127.0.0.1 - - [02/Dec/2026 15:31:44] "GET /api/health HTTP/1.1" 200 -
+ok
+test_validation_rejects_tampered_routes (test_api.ApiTests.test_validation_rejects_tampered_routes) ... ok
+test_all_locations_have_names_from_data (test_locations.LocationTests.test_all_locations_have_names_from_data) ... ok
+test_location_names_are_presentation_only (test_locations.LocationTests.test_location_names_are_presentation_only) ... ok
+test_topology_coordinates_orders_and_results_are_preserved (test_locations.LocationTests.test_topology_coordinates_orders_and_results_are_preserved) ... ok
+test_astar_matches_dijkstra (test_routes.Tests.test_astar_matches_dijkstra) ... ok
+test_bfs_weighted_counterexample (test_routes.Tests.test_bfs_weighted_counterexample) ... ok
+test_delivery_coverage_and_metrics (test_routes.Tests.test_delivery_coverage_and_metrics) ... ok
+test_graph_and_heuristic (test_routes.Tests.test_graph_and_heuristic) ... ok
+test_nearest_neighbor (test_routes.Tests.test_nearest_neighbor) ... ok
+test_restrictions (test_routes.Tests.test_restrictions) ... ok
+test_search_errors_and_empty_route (test_routes.Tests.test_search_errors_and_empty_route) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.973s
+
+OK
+Exit code: 0
+
+$ python src/main.py --bloqueio
+{
+  "manual": {
+    "km": 72.4,
+    "total_min": 241.2,
+    "max_min": 121.2,
+    "cost": 32.58
+  },
+  "astar": {
+    "km": 40.0,
+    "total_min": 144.0,
+    "max_min": 73.2,
+    "cost": 18.0
+  },
+  "kmeans_astar": {
+    "km": 28.4,
+    "total_min": 109.2,
+    "max_min": 56.4,
+    "cost": 12.78
+  }
+}
+Exit code: 0
+
+$ python src/main.py
+{
+  "manual": {
+    "km": 72.4,
+    "total_min": 241.2,
+    "max_min": 121.2,
+    "cost": 32.58
+  },
+  "astar": {
+    "km": 40.0,
+    "total_min": 144.0,
+    "max_min": 73.2,
+    "cost": 18.0
+  },
+  "kmeans_astar": {
+    "km": 28.4,
+    "total_min": 109.2,
+    "max_min": 56.4,
+    "cost": 12.78
+  }
+}
+Exit code: 0

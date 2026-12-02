@@ -1,0 +1,371 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Dashboard acadêmico de otimização logística da Sabor Express."
+    />
+    <title>Sabor Express | Rota Inteligente</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230b8b72'/%3E%3Ctext x='9' y='28' fill='white' font-size='25'%3ES%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="#overview"
+        ><span class="logo">S<span>↗</span></span
+        ><span
+          >Sabor<span class="brand-light">Express</span
+          ><small>INTELIGÊNCIA LOGÍSTICA</small></span
+        ></a
+      >
+      <div class="workspace">
+        SE <span>Operação de entregas<small>Ambiente acadêmico</small></span>
+      </div>
+      <div class="nav-label">PRINCIPAL</div>
+      <nav>
+        <a class="active" href="#overview"><span>▦</span> Visão geral</a
+        ><a href="#network"><span>⌘</span> Rede e rotas</a
+        ><a href="#performance"><span>▥</span> Desempenho</a
+        ><a href="#deliveries"><span>☷</span> Entregadores</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="simulation-label">SIMULAÇÃO ACADÊMICA</div>
+        <p>Dados sintéticos.<br />Decisões orientadas por algoritmos.</p>
+        <div class="institution">
+          UniFECAF<small>Engenharia da Computação</small>
+        </div>
+      </div>
+    </aside>
+    <div class="shell">
+      <header class="topbar">
+        <span
+          >Operações <span class="slash">/</span>
+          <strong>Visão geral</strong></span
+        ><span class="local-badge"
+          ><i></i> Ambiente local <span class="port">:3000</span></span
+        >
+      </header>
+      <main id="overview">
+        <div class="page-title">
+          <div>
+            <div class="eyebrow">GESTÃO LOGÍSTICA · SABOR EXPRESS</div>
+            <h1>Cada entrega, um caminho melhor.</h1>
+            <p>
+              Planeje rotas, simule cenários e acompanhe o impacto da
+              inteligência artificial.
+            </p>
+          </div>
+          <button class="button secondary" id="export" disabled>
+            Exportar resultados
+          </button>
+        </div>
+        <div class="notice">
+          <span class="notice-icon">i</span
+          ><span
+            ><strong>Um laboratório de logística inteligente.</strong> Todos os
+            dados, percursos e custos apresentados são simulados.</span
+          ><span class="tag">PROJETO ACADÊMICO</span>
+        </div>
+        <section class="simulation-panel" aria-labelledby="sim-title">
+          <div class="section-heading">
+            <div>
+              <h2 id="sim-title">Configure sua simulação</h2>
+              <p>Compare estratégias com os mesmos pedidos e restrições.</p>
+            </div>
+            <span class="engine">Motor Python · A* / K-Means</span>
+          </div>
+          <div class="simulation-controls">
+            <label class="field"
+              >Estratégia de planejamento<select id="strategy">
+                <option value="manual">Manual simulado</option>
+                <option value="astar">A* + vizinho mais próximo</option>
+                <option value="kmeans_astar" selected>
+                  K-Means + A* + vizinho mais próximo
+                </option>
+              </select></label
+            ><label class="toggle-field"
+              ><input type="checkbox" id="block" /><span class="switch"></span
+              ><span
+                >Simular bloqueio<small>Interditar N12 → N13</small></span
+              ></label
+            ><button class="button primary" id="run">Executar simulação</button
+            ><button class="button ghost" id="restore">
+              Restaurar original
+            </button>
+          </div>
+          <div class="status-line">
+            <span id="status" role="status" aria-live="polite"
+              >Iniciando motor de cálculo…</span
+            ><span id="timestamp"></span>
+          </div>
+        </section>
+        <section class="kpis" aria-label="Indicadores operacionais">
+          <article class="kpi">
+            <span class="kpi-icon">▤</span
+            ><span class="kpi-label">Pedidos na operação</span
+            ><strong id="orders">—</strong
+            ><span class="kpi-detail" id="couriers">—</span>
+          </article>
+          <article class="kpi">
+            <span class="kpi-icon">⌁</span
+            ><span class="kpi-label">Distância total</span
+            ><strong id="distance">—</strong
+            ><span class="kpi-detail">Soma das rotas dos entregadores</span>
+          </article>
+          <article class="kpi">
+            <span class="kpi-icon">◷</span
+            ><span class="kpi-label">Duração estimada</span
+            ><strong id="duration">—</strong
+            ><span class="kpi-detail">Maior rota · partidas simultâneas</span>
+          </article>
+          <article class="kpi">
+            <span class="kpi-icon">$</span
+            ><span class="kpi-label">Custo operacional</span
+            ><strong id="cost">—</strong
+            ><span class="kpi-detail">Estimativa variável de deslocamento</span>
+          </article>
+          <article class="kpi saving">
+            <span class="kpi-icon">↘</span
+            ><span class="kpi-label">Economia de distância</span
+            ><strong id="saving">—</strong
+            ><span class="kpi-detail">Em relação ao plano manual</span>
+          </article>
+        </section>
+        <section class="view-bar" aria-label="Modo de visualização">
+          <div>
+            <h2>Uma operação, duas perspectivas</h2>
+            <p id="mode-description">
+              Nomes fictícios e sequência de entregas para planejar a operação.
+            </p>
+          </div>
+          <div
+            class="mode-switch"
+            role="group"
+            aria-label="Escolher modo de visualização"
+          >
+            <button
+              id="mode-operational"
+              data-mode="operational"
+              aria-pressed="true"
+            >
+              Modo operacional
+            </button>
+            <button
+              id="mode-technical"
+              data-mode="technical"
+              aria-pressed="false"
+            >
+              Modo técnico
+            </button>
+          </div>
+        </section>
+        <div class="network-layout" id="network">
+          <section class="panel map-panel">
+            <div class="section-heading">
+              <div>
+                <h2>Rede de distribuição</h2>
+                <p id="graph-subtitle">Carregando grafo dirigido…</p>
+              </div>
+              <span class="pill" id="scenario-badge">Original</span>
+            </div>
+            <div class="map-toolbar">
+              <div
+                class="route-filters"
+                role="group"
+                aria-label="Rotas visíveis"
+              >
+                <button data-route="all" class="selected">Ambas</button
+                ><button data-route="0">Entregador 1</button
+                ><button data-route="1">Entregador 2</button>
+              </div>
+              <button class="text-button" id="animate" disabled>
+                Reproduzir percurso
+              </button>
+            </div>
+            <div class="map-wrap">
+              <svg
+                id="network-svg"
+                viewBox="0 0 760 520"
+                role="img"
+                aria-label="Grafo dirigido de locais fictícios e rotas dos entregadores"
+              ></svg>
+              <div class="map-caption">
+                MALHA URBANA SINTÉTICA <span>Coordenadas em km</span>
+              </div>
+            </div>
+            <div class="legend">
+              <span
+                ><i class="base-key"></i
+                ><span id="base-legend">Central de distribuição</span></span
+              ><span><i class="order-key"></i>Entrega</span
+              ><span><i class="junction-key"></i>Circulação</span
+              ><span><i class="line-key teal"></i>Entregador 1</span
+              ><span><i class="line-key orange"></i>Entregador 2</span
+              ><span><i class="line-key red"></i>Sentido proibido</span
+              ><span
+                ><i class="line-key blocked-key"></i>Bloqueio simulado</span
+              >
+            </div>
+            <p class="map-help">
+              Bairros, ruas e praças deste mapa são fictícios. Clique ou foque
+              um local para ver sua identificação. O tracejado vermelho marca o
+              sentido proibido; o laranja indica bloqueio simulado. A via
+              inversa pode permanecer disponível. Em telas pequenas, deslize o
+              mapa para consultar os outros locais.
+            </p>
+            <p id="node-info" class="node-info" aria-live="polite">
+              Selecione um local no mapa para conhecer sua função.
+            </p>
+            <details class="location-directory">
+              <summary>Consultar os 25 locais fictícios</summary>
+              <div class="location-list" id="location-list"></div>
+            </details>
+          </section>
+          <aside class="operation-panel">
+            <section class="panel">
+              <div class="section-heading">
+                <h2>Resumo da operação</h2>
+                <span class="tiny-badge">AO EXECUTAR</span>
+              </div>
+              <div id="validation" class="validation">Aguardando validação</div>
+              <dl class="summary-list">
+                <div>
+                  <dt>Estratégia ativa</dt>
+                  <dd id="active-strategy">—</dd>
+                </div>
+                <div>
+                  <dt>Pedidos atendidos</dt>
+                  <dd id="coverage">—</dd>
+                </div>
+                <div>
+                  <dt>Tempo total de trabalho</dt>
+                  <dd id="total-time">—</dd>
+                </div>
+                <div>
+                  <dt>Economia estimada</dt>
+                  <dd id="money-saving">—</dd>
+                </div>
+                <div>
+                  <dt>Retorno à base</dt>
+                  <dd id="base-return">—</dd>
+                </div>
+              </dl>
+            </section>
+            <section class="panel restriction-panel">
+              <h2>Restrições de circulação</h2>
+              <div id="restrictions"></div>
+              <p>
+                O cálculo considera os sentidos permitidos em todos os trechos.
+              </p>
+            </section>
+            <section class="insight">
+              <span>INSIGHT DA SIMULAÇÃO</span>
+              <p id="insight">Execute para comparar os planos de entrega.</p>
+            </section>
+          </aside>
+        </div>
+        <section class="panel technical-panel" id="technical-panel" hidden>
+          <div class="section-heading">
+            <div>
+              <h2>Inspeção técnica do grafo</h2>
+              <p>
+                Identificadores e pesos reais da execução. Os nomes são apenas
+                metadados.
+              </p>
+            </div>
+            <span class="pill">Grafo dirigido</span>
+          </div>
+          <details>
+            <summary id="edge-count">Arestas permitidas e pesos</summary>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Origem</th>
+                    <th>Destino</th>
+                    <th>Peso (km)</th>
+                  </tr>
+                </thead>
+                <tbody id="edge-table"></tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+        <section class="panel performance" id="performance">
+          <div class="section-heading">
+            <div>
+              <h2>Inteligência que se traduz em resultados</h2>
+              <p>Comparação das três estratégias na mesma execução.</p>
+            </div>
+            <span class="pill">Dados calculados</span>
+          </div>
+          <div class="charts">
+            <div class="chart">
+              <h3>Distância percorrida <span>km</span></h3>
+              <div id="distance-chart"></div>
+            </div>
+            <div class="chart">
+              <h3>Tempo de trabalho <span>min · soma das rotas</span></h3>
+              <div id="time-chart"></div>
+            </div>
+            <div class="chart">
+              <h3>Custo operacional <span>R$</span></h3>
+              <div id="cost-chart"></div>
+            </div>
+          </div>
+          <div class="chart-legend">
+            <span><i style="background: #8193a6"></i>Manual</span
+            ><span><i style="background: #5995c5"></i>A* + vizinho</span
+            ><span
+              ><i style="background: #0b8b72"></i>K-Means + A* + vizinho</span
+            >
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Estratégia</th>
+                  <th>Distância total</th>
+                  <th>Tempo total</th>
+                  <th>Maior duração</th>
+                  <th>Custo estimado</th>
+                  <th>Economia de distância</th>
+                </tr>
+              </thead>
+              <tbody id="metrics"></tbody>
+            </table>
+          </div>
+        </section>
+        <section id="deliveries">
+          <div class="section-heading">
+            <div>
+              <h2>Um plano para cada entregador</h2>
+              <p>
+                Ordem das paradas e percurso completo da estratégia selecionada.
+              </p>
+            </div>
+            <span class="pill" id="route-strategy">—</span>
+          </div>
+          <div class="courier-grid" id="plans"></div>
+        </section>
+        <footer>
+          <span
+            ><strong>Rota Inteligente</strong> · Artificial Intelligence
+            Fundamentals · UniFECAF</span
+          ><span>Dados simulados · Sem tráfego em tempo real</span>
+        </footer>
+        <p class="academic-note">
+          A* encontra o menor caminho por trecho. K-Means e vizinho mais próximo
+          não garantem o ótimo global. Custos excluem despesas fixas;
+          atendimento em trânsito não é considerado entrega.
+        </p>
+      </main>
+    </div>
+  </body>
+</html>

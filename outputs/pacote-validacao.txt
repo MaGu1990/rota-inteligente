@@ -1,0 +1,3 @@
+ZIP: CRC valido; sem ambiente virtual, Git, node_modules, caches ou assinaturas de credenciais.
+Extracao em diretorio temporario: os 16 testes Python passaram usando o interpretador do ambiente validado.
+HTTP http://localhost:3000/api/health: 200 OK.

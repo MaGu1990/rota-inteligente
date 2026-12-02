@@ -1,0 +1,4 @@
+scenario,km,total_min,max_min,cost
+manual,72.4,241.2,121.2,32.58
+astar,40.0,144.0,73.2,18.0
+kmeans_astar,28.4,109.2,56.4,12.78

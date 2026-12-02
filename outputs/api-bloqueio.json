@@ -1,0 +1,864 @@
+{
+  "scenario": "bloqueio",
+  "generated_at": "2026-12-02T18:31:55.320946+00:00",
+  "simulated": true,
+  "base": "N22",
+  "orders": [
+    {
+      "order": "P01",
+      "node": "N00"
+    },
+    {
+      "order": "P02",
+      "node": "N40"
+    },
+    {
+      "order": "P03",
+      "node": "N44"
+    },
+    {
+      "order": "P04",
+      "node": "N04"
+    },
+    {
+      "order": "P05",
+      "node": "N01"
+    },
+    {
+      "order": "P06",
+      "node": "N43"
+    },
+    {
+      "order": "P07",
+      "node": "N33"
+    },
+    {
+      "order": "P08",
+      "node": "N10"
+    },
+    {
+      "order": "P09",
+      "node": "N41"
+    },
+    {
+      "order": "P10",
+      "node": "N03"
+    },
+    {
+      "order": "P11",
+      "node": "N11"
+    },
+    {
+      "order": "P12",
+      "node": "N34"
+    }
+  ],
+  "couriers": 2,
+  "parameters": {
+    "speed_kmh": 20,
+    "service_min": 2,
+    "cost_per_km": 0.45
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "N00",
+        "name": "Praça das Acácias",
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "id": "N01",
+        "name": "Vila Aurora",
+        "x": 0.0,
+        "y": 1.0
+      },
+      {
+        "id": "N02",
+        "name": "Rua dos Ipês",
+        "x": 0.0,
+        "y": 2.0
+      },
+      {
+        "id": "N03",
+        "name": "Jardim Horizonte",
+        "x": 0.0,
+        "y": 3.0
+      },
+      {
+        "id": "N04",
+        "name": "Parque das Flores",
+        "x": 0.0,
+        "y": 4.0
+      },
+      {
+        "id": "N10",
+        "name": "Mercado do Vale",
+        "x": 1.0,
+        "y": 0.0
+      },
+      {
+        "id": "N11",
+        "name": "Bairro Primavera",
+        "x": 1.0,
+        "y": 1.0
+      },
+      {
+        "id": "N12",
+        "name": "Avenida Central",
+        "x": 1.0,
+        "y": 2.0
+      },
+      {
+        "id": "N13",
+        "name": "Praça do Sol",
+        "x": 1.0,
+        "y": 3.0
+      },
+      {
+        "id": "N14",
+        "name": "Alameda dos Lagos",
+        "x": 1.0,
+        "y": 4.0
+      },
+      {
+        "id": "N20",
+        "name": "Rua do Cedro",
+        "x": 2.0,
+        "y": 0.0
+      },
+      {
+        "id": "N21",
+        "name": "Vila dos Pássaros",
+        "x": 2.0,
+        "y": 1.0
+      },
+      {
+        "id": "N22",
+        "name": "Central Sabor Express",
+        "x": 2.0,
+        "y": 2.0
+      },
+      {
+        "id": "N23",
+        "name": "Praça da Estação",
+        "x": 2.0,
+        "y": 3.0
+      },
+      {
+        "id": "N24",
+        "name": "Bairro Bela Vista",
+        "x": 2.0,
+        "y": 4.0
+      },
+      {
+        "id": "N30",
+        "name": "Alameda do Bosque",
+        "x": 3.0,
+        "y": 0.0
+      },
+      {
+        "id": "N31",
+        "name": "Rua das Oliveiras",
+        "x": 3.0,
+        "y": 1.0
+      },
+      {
+        "id": "N32",
+        "name": "Largo da Fonte",
+        "x": 3.0,
+        "y": 2.0
+      },
+      {
+        "id": "N33",
+        "name": "Vila Esperança",
+        "x": 3.0,
+        "y": 3.0
+      },
+      {
+        "id": "N34",
+        "name": "Jardim das Palmeiras",
+        "x": 3.0,
+        "y": 4.0
+      },
+      {
+        "id": "N40",
+        "name": "Parque do Mirante",
+        "x": 4.0,
+        "y": 0.0
+      },
+      {
+        "id": "N41",
+        "name": "Bairro Nova Aliança",
+        "x": 4.0,
+        "y": 1.0
+      },
+      {
+        "id": "N42",
+        "name": "Rua das Hortênsias",
+        "x": 4.0,
+        "y": 2.0
+      },
+      {
+        "id": "N43",
+        "name": "Praça dos Girassóis",
+        "x": 4.0,
+        "y": 3.0
+      },
+      {
+        "id": "N44",
+        "name": "Jardim das Colinas",
+        "x": 4.0,
+        "y": 4.0
+      }
+    ],
+    "edges": [
+      {
+        "origin": "N00",
+        "destination": "N10",
+        "km": 1.0
+      },
+      {
+        "origin": "N00",
+        "destination": "N01",
+        "km": 1.0
+      },
+      {
+        "origin": "N01",
+        "destination": "N11",
+        "km": 1.4
+      },
+      {
+        "origin": "N01",
+        "destination": "N02",
+        "km": 1.4
+      },
+      {
+        "origin": "N01",
+        "destination": "N00",
+        "km": 1.0
+      },
+      {
+        "origin": "N02",
+        "destination": "N12",
+        "km": 1.0
+      },
+      {
+        "origin": "N02",
+        "destination": "N03",
+        "km": 1.0
+      },
+      {
+        "origin": "N02",
+        "destination": "N01",
+        "km": 1.4
+      },
+      {
+        "origin": "N03",
+        "destination": "N13",
+        "km": 1.0
+      },
+      {
+        "origin": "N03",
+        "destination": "N04",
+        "km": 1.0
+      },
+      {
+        "origin": "N03",
+        "destination": "N02",
+        "km": 1.0
+      },
+      {
+        "origin": "N04",
+        "destination": "N14",
+        "km": 1.4
+      },
+      {
+        "origin": "N04",
+        "destination": "N03",
+        "km": 1.0
+      },
+      {
+        "origin": "N10",
+        "destination": "N20",
+        "km": 1.4
+      },
+      {
+        "origin": "N10",
+        "destination": "N00",
+        "km": 1.0
+      },
+      {
+        "origin": "N10",
+        "destination": "N11",
+        "km": 1.4
+      },
+      {
+        "origin": "N11",
+        "destination": "N21",
+        "km": 1.0
+      },
+      {
+        "origin": "N11",
+        "destination": "N01",
+        "km": 1.4
+      },
+      {
+        "origin": "N11",
+        "destination": "N12",
+        "km": 1.0
+      },
+      {
+        "origin": "N11",
+        "destination": "N10",
+        "km": 1.4
+      },
+      {
+        "origin": "N12",
+        "destination": "N22",
+        "km": 1.0
+      },
+      {
+        "origin": "N12",
+        "destination": "N02",
+        "km": 1.0
+      },
+      {
+        "origin": "N12",
+        "destination": "N11",
+        "km": 1.0
+      },
+      {
+        "origin": "N13",
+        "destination": "N23",
+        "km": 1.4
+      },
+      {
+        "origin": "N13",
+        "destination": "N03",
+        "km": 1.0
+      },
+      {
+        "origin": "N13",
+        "destination": "N14",
+        "km": 1.4
+      },
+      {
+        "origin": "N13",
+        "destination": "N12",
+        "km": 1.0
+      },
+      {
+        "origin": "N14",
+        "destination": "N24",
+        "km": 1.0
+      },
+      {
+        "origin": "N14",
+        "destination": "N04",
+        "km": 1.4
+      },
+      {
+        "origin": "N14",
+        "destination": "N13",
+        "km": 1.4
+      },
+      {
+        "origin": "N20",
+        "destination": "N30",
+        "km": 1.0
+      },
+      {
+        "origin": "N20",
+        "destination": "N10",
+        "km": 1.4
+      },
+      {
+        "origin": "N20",
+        "destination": "N21",
+        "km": 1.0
+      },
+      {
+        "origin": "N21",
+        "destination": "N31",
+        "km": 1.0
+      },
+      {
+        "origin": "N21",
+        "destination": "N11",
+        "km": 1.0
+      },
+      {
+        "origin": "N21",
+        "destination": "N22",
+        "km": 1.0
+      },
+      {
+        "origin": "N21",
+        "destination": "N20",
+        "km": 1.0
+      },
+      {
+        "origin": "N22",
+        "destination": "N32",
+        "km": 1.4
+      },
+      {
+        "origin": "N22",
+        "destination": "N12",
+        "km": 1.0
+      },
+      {
+        "origin": "N22",
+        "destination": "N21",
+        "km": 1.0
+      },
+      {
+        "origin": "N23",
+        "destination": "N33",
+        "km": 1.0
+      },
+      {
+        "origin": "N23",
+        "destination": "N13",
+        "km": 1.4
+      },
+      {
+        "origin": "N23",
+        "destination": "N24",
+        "km": 1.0
+      },
+      {
+        "origin": "N23",
+        "destination": "N22",
+        "km": 1.4
+      },
+      {
+        "origin": "N24",
+        "destination": "N34",
+        "km": 1.0
+      },
+      {
+        "origin": "N24",
+        "destination": "N14",
+        "km": 1.0
+      },
+      {
+        "origin": "N24",
+        "destination": "N23",
+        "km": 1.0
+      },
+      {
+        "origin": "N30",
+        "destination": "N40",
+        "km": 1.0
+      },
+      {
+        "origin": "N30",
+        "destination": "N20",
+        "km": 1.0
+      },
+      {
+        "origin": "N30",
+        "destination": "N31",
+        "km": 1.0
+      },
+      {
+        "origin": "N31",
+        "destination": "N41",
+        "km": 1.4
+      },
+      {
+        "origin": "N31",
+        "destination": "N21",
+        "km": 1.0
+      },
+      {
+        "origin": "N31",
+        "destination": "N32",
+        "km": 1.4
+      },
+      {
+        "origin": "N31",
+        "destination": "N30",
+        "km": 1.0
+      },
+      {
+        "origin": "N32",
+        "destination": "N42",
+        "km": 1.0
+      },
+      {
+        "origin": "N32",
+        "destination": "N22",
+        "km": 1.4
+      },
+      {
+        "origin": "N32",
+        "destination": "N33",
+        "km": 1.0
+      },
+      {
+        "origin": "N32",
+        "destination": "N31",
+        "km": 1.4
+      },
+      {
+        "origin": "N33",
+        "destination": "N43",
+        "km": 1.0
+      },
+      {
+        "origin": "N33",
+        "destination": "N23",
+        "km": 1.0
+      },
+      {
+        "origin": "N33",
+        "destination": "N34",
+        "km": 1.0
+      },
+      {
+        "origin": "N33",
+        "destination": "N32",
+        "km": 1.0
+      },
+      {
+        "origin": "N34",
+        "destination": "N44",
+        "km": 1.4
+      },
+      {
+        "origin": "N34",
+        "destination": "N24",
+        "km": 1.0
+      },
+      {
+        "origin": "N34",
+        "destination": "N33",
+        "km": 1.0
+      },
+      {
+        "origin": "N40",
+        "destination": "N30",
+        "km": 1.0
+      },
+      {
+        "origin": "N40",
+        "destination": "N41",
+        "km": 1.4
+      },
+      {
+        "origin": "N41",
+        "destination": "N31",
+        "km": 1.4
+      },
+      {
+        "origin": "N41",
+        "destination": "N42",
+        "km": 1.0
+      },
+      {
+        "origin": "N41",
+        "destination": "N40",
+        "km": 1.4
+      },
+      {
+        "origin": "N42",
+        "destination": "N32",
+        "km": 1.0
+      },
+      {
+        "origin": "N42",
+        "destination": "N43",
+        "km": 1.0
+      },
+      {
+        "origin": "N42",
+        "destination": "N41",
+        "km": 1.0
+      },
+      {
+        "origin": "N43",
+        "destination": "N33",
+        "km": 1.0
+      },
+      {
+        "origin": "N43",
+        "destination": "N44",
+        "km": 1.4
+      },
+      {
+        "origin": "N43",
+        "destination": "N42",
+        "km": 1.0
+      },
+      {
+        "origin": "N44",
+        "destination": "N34",
+        "km": 1.4
+      },
+      {
+        "origin": "N44",
+        "destination": "N43",
+        "km": 1.4
+      }
+    ],
+    "restrictions": [
+      {
+        "origin": "N22",
+        "destination": "N23",
+        "reason": "Sentido proibido"
+      },
+      {
+        "origin": "N12",
+        "destination": "N13",
+        "reason": "Interdição simulada"
+      }
+    ]
+  },
+  "results": {
+    "manual": {
+      "routes": [
+        {
+          "sequence": [
+            "N00",
+            "N44",
+            "N01",
+            "N33",
+            "N41",
+            "N11"
+          ],
+          "path": [
+            "N22",
+            "N12",
+            "N11",
+            "N01",
+            "N00",
+            "N01",
+            "N02",
+            "N03",
+            "N13",
+            "N23",
+            "N33",
+            "N34",
+            "N44",
+            "N34",
+            "N24",
+            "N23",
+            "N13",
+            "N12",
+            "N02",
+            "N01",
+            "N02",
+            "N03",
+            "N13",
+            "N23",
+            "N33",
+            "N32",
+            "N42",
+            "N41",
+            "N31",
+            "N21",
+            "N11",
+            "N12",
+            "N22"
+          ],
+          "km": 36.0
+        },
+        {
+          "sequence": [
+            "N40",
+            "N04",
+            "N43",
+            "N10",
+            "N03",
+            "N34"
+          ],
+          "path": [
+            "N22",
+            "N21",
+            "N31",
+            "N30",
+            "N40",
+            "N30",
+            "N31",
+            "N21",
+            "N22",
+            "N12",
+            "N02",
+            "N03",
+            "N04",
+            "N14",
+            "N24",
+            "N34",
+            "N33",
+            "N43",
+            "N33",
+            "N32",
+            "N22",
+            "N21",
+            "N11",
+            "N10",
+            "N11",
+            "N12",
+            "N02",
+            "N03",
+            "N13",
+            "N23",
+            "N24",
+            "N34",
+            "N33",
+            "N23",
+            "N22"
+          ],
+          "km": 36.4
+        }
+      ],
+      "km": 72.4,
+      "total_min": 241.2,
+      "max_min": 121.2,
+      "cost": 32.58
+    },
+    "astar": {
+      "routes": [
+        {
+          "sequence": [
+            "N11",
+            "N01",
+            "N00",
+            "N41",
+            "N33",
+            "N44"
+          ],
+          "path": [
+            "N22",
+            "N12",
+            "N11",
+            "N01",
+            "N00",
+            "N10",
+            "N20",
+            "N30",
+            "N31",
+            "N41",
+            "N42",
+            "N32",
+            "N33",
+            "N34",
+            "N44",
+            "N34",
+            "N33",
+            "N23",
+            "N22"
+          ],
+          "km": 20.4
+        },
+        {
+          "sequence": [
+            "N03",
+            "N04",
+            "N34",
+            "N43",
+            "N40",
+            "N10"
+          ],
+          "path": [
+            "N22",
+            "N12",
+            "N02",
+            "N03",
+            "N04",
+            "N14",
+            "N24",
+            "N34",
+            "N33",
+            "N43",
+            "N42",
+            "N41",
+            "N40",
+            "N30",
+            "N20",
+            "N10",
+            "N11",
+            "N12",
+            "N22"
+          ],
+          "km": 19.6
+        }
+      ],
+      "km": 40.0,
+      "total_min": 144.0,
+      "max_min": 73.2,
+      "cost": 18.0
+    },
+    "kmeans_astar": {
+      "routes": [
+        {
+          "sequence": [
+            "N11",
+            "N01",
+            "N00",
+            "N10",
+            "N03",
+            "N04"
+          ],
+          "path": [
+            "N22",
+            "N12",
+            "N11",
+            "N01",
+            "N00",
+            "N10",
+            "N11",
+            "N12",
+            "N02",
+            "N03",
+            "N04",
+            "N03",
+            "N13",
+            "N12",
+            "N22"
+          ],
+          "km": 14.8
+        },
+        {
+          "sequence": [
+            "N33",
+            "N34",
+            "N44",
+            "N43",
+            "N41",
+            "N40"
+          ],
+          "path": [
+            "N22",
+            "N32",
+            "N33",
+            "N34",
+            "N44",
+            "N43",
+            "N42",
+            "N41",
+            "N40",
+            "N30",
+            "N31",
+            "N21",
+            "N22"
+          ],
+          "km": 13.6
+        }
+      ],
+      "km": 28.4,
+      "total_min": 109.2,
+      "max_min": 56.4,
+      "cost": 12.78
+    }
+  },
+  "validation": {
+    "coverage": true,
+    "allowed_edges": true,
+    "return_to_base": true,
+    "metrics": true
+  }
+}
